@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-900: #0A1527;
+  --color-navy-800: #101F38;
+  --color-navy-700: #192E52;
+  --color-blue-600: #1479D1;
+  --color-blue-700: #0F62AC;
+  --color-orange-500: #F49A17;
+  --color-orange-600: #D9820B;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #ffffff;
+    color: #101F38;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
