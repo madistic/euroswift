@@ -5,6 +5,10 @@ import { SERVICES_DATA } from "@/lib/services-data";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { Breadcrumbs } from "@/components/public/Breadcrumbs";
 import { JsonLd, buildBreadcrumbSchema } from "@/lib/seo/structured-data";
+import { getPublishedComparisons } from "@/lib/service-comparisons";
+import { BeforeAfterSlider } from "@/components/public/BeforeAfterSlider";
+
+export const dynamic = "force-dynamic";
 
 export const metadata = buildPageMetadata({
   title: "Mobile Roadside Assistance Services | EUROSWIFT Dubai & Sharjah",
@@ -13,7 +17,8 @@ export const metadata = buildPageMetadata({
   path: "/services",
 });
 
-export default function ServicesOverviewPage() {
+export default async function ServicesOverviewPage() {
+  const comparisons = await getPublishedComparisons();
   return (
     <div className="py-12 sm:py-16 bg-[#F4F6F9]">
       <JsonLd
@@ -80,6 +85,59 @@ export default function ServicesOverviewPage() {
             </article>
           ))}
         </div>
+
+        {comparisons.length > 0 && (
+          <section className="mt-16 pt-12 border-t border-[#D0D7DE]">
+            <div className="max-w-2xl mb-8">
+              <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#0072C6]">
+                Service Results
+              </span>
+              <h2 className="mt-2 text-2xl sm:text-3xl font-bold text-[#0B2046]">
+                Before &amp; After
+              </h2>
+              <div className="mt-3 h-1 w-16 bg-[#FF8000]" />
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              {comparisons.map((comp) => (
+                <div key={comp.id} className="card-brand p-5 space-y-4">
+                  <div>
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#0072C6]">
+                      {comp.service_title}
+                    </span>
+                    {comp.comparison_title && (
+                      <h3 className="mt-1 text-lg font-bold text-[#0B2046]">
+                        {comp.comparison_title}
+                      </h3>
+                    )}
+                    {comp.description && (
+                      <p className="mt-1 text-sm text-[#1D3D73]/85">
+                        {comp.description}
+                      </p>
+                    )}
+                  </div>
+                  <BeforeAfterSlider
+                    beforeUrl={comp.before_image_url!}
+                    afterUrl={comp.after_image_url!}
+                    beforeAlt={
+                      comp.alt_text
+                        ? `${comp.alt_text} (Before)`
+                        : `${comp.service_title} before service`
+                    }
+                    afterAlt={
+                      comp.alt_text
+                        ? `${comp.alt_text} (After)`
+                        : `${comp.service_title} after service`
+                    }
+                    beforePosition={comp.before_focal_position}
+                    afterPosition={comp.after_focal_position}
+                    label={`${comp.service_title} Before and After comparison`}
+                  />
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
       </div>
     </div>
   );

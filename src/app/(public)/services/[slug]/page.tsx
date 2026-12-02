@@ -7,6 +7,10 @@ import { SERVICES_DATA } from "@/lib/services-data";
 import { buildPageMetadata, getSiteUrl } from "@/lib/seo/metadata";
 import { Breadcrumbs } from "@/components/public/Breadcrumbs";
 import { JsonLd, buildBreadcrumbSchema } from "@/lib/seo/structured-data";
+import { getPublishedComparisonBySlug } from "@/lib/service-comparisons";
+import { BeforeAfterSlider } from "@/components/public/BeforeAfterSlider";
+
+export const dynamic = "force-dynamic";
 
 export function generateStaticParams() {
   return SERVICES_DATA.map((service) => ({ slug: service.slug }));
@@ -35,6 +39,8 @@ export default async function ServiceDetailPage({
   const { slug } = await params;
   const service = SERVICES_DATA.find((s) => s.slug === slug);
   if (!service) notFound();
+
+  const comparison = await getPublishedComparisonBySlug(slug);
 
   const siteUrl = getSiteUrl();
 
@@ -161,6 +167,47 @@ export default async function ServiceDetailPage({
             </div>
           </section>
         </div>
+
+        {comparison && comparison.before_image_url && comparison.after_image_url && (
+          <section className="mb-12">
+            <div className="mb-5">
+              <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#0072C6]">
+                Service Results
+              </span>
+              <h2 className="mt-1.5 text-2xl font-bold text-[#0B2046]">
+                Before &amp; After
+              </h2>
+              <div className="mt-2 h-1 w-14 bg-[#FF8000]" />
+              {comparison.comparison_title && (
+                <h3 className="mt-4 text-base font-bold text-[#0B2046]">
+                  {comparison.comparison_title}
+                </h3>
+              )}
+              {comparison.description && (
+                <p className="mt-1.5 text-sm text-[#1D3D73]/85 leading-relaxed">
+                  {comparison.description}
+                </p>
+              )}
+            </div>
+            <BeforeAfterSlider
+              beforeUrl={comparison.before_image_url}
+              afterUrl={comparison.after_image_url}
+              beforeAlt={
+                comparison.alt_text
+                  ? `${comparison.alt_text} (Before)`
+                  : `${service.title} before service`
+              }
+              afterAlt={
+                comparison.alt_text
+                  ? `${comparison.alt_text} (After)`
+                  : `${service.title} after service`
+              }
+              beforePosition={comparison.before_focal_position}
+              afterPosition={comparison.after_focal_position}
+              label={`${service.title} Before and After comparison`}
+            />
+          </section>
+        )}
 
         <section className="mb-12">
           <h2 className="text-2xl font-bold text-[#0B2046] mb-5">

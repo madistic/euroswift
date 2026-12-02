@@ -182,3 +182,20 @@ export interface BusinessSettings {
   service_types: string[];
   updated_at: string;
 }
+
+export interface ServiceComparison {
+  id: string;
+  service_slug: string;
+  service_title: string;
+  before_image_url: string | null;
+  after_image_url: string | null;
+  before_focal_position: string;
+  after_focal_position: string;
+  comparison_title: string | null;
+  description: string | null;
+  alt_text: string | null;
+  display_order: number;
+  is_published: boolean;
+  created_at: string;
+  updated_at: string;
+}

@@ -4,8 +4,9 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
-import { Search, Plus, X, Loader2, Inbox } from "lucide-react";
-import type { ServiceOrder } from "@/types/database";
+import { Search, Plus, X, Loader2, Inbox, Images } from "lucide-react";
+import type { ServiceComparison, ServiceOrder } from "@/types/database";
+import { ServiceComparisonsManager } from "@/components/admin/ServiceComparisonsManager";
 
 const STATUS_BADGE: Record<string, string> = {
   Pending: "bg-amber-100 text-amber-800",
@@ -35,14 +36,16 @@ export interface PublicEnquiryRow {
 export function ServicesClient({
   orders,
   enquiries = [],
+  comparisons = [],
   isAdmin = false,
 }: {
   orders: ServiceOrder[];
   enquiries?: PublicEnquiryRow[];
+  comparisons?: ServiceComparison[];
   isAdmin?: boolean;
 }) {
   const router = useRouter();
-  const [tab, setTab] = useState<"orders" | "enquiries">("orders");
+  const [tab, setTab] = useState<"orders" | "enquiries" | "comparisons">("orders");
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("");
   const [emirateFilter, setEmirateFilter] = useState("");
@@ -148,20 +151,36 @@ export function ServicesClient({
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {isAdmin && (
             <>
               <button
                 type="button"
                 onClick={() =>
-                  setTab(tab === "orders" ? "enquiries" : "orders")
+                  setTab(tab === "comparisons" ? "orders" : "comparisons")
                 }
-                className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3.5 py-2 text-sm font-semibold text-[#101F38] hover:bg-slate-50 cursor-pointer"
+                className={`inline-flex items-center gap-1.5 rounded-md border px-3.5 py-2 text-sm font-semibold cursor-pointer ${
+                  tab === "comparisons"
+                    ? "border-[#0B2046] bg-[#0B2046] text-white"
+                    : "border-slate-300 bg-white text-[#101F38] hover:bg-slate-50"
+                }`}
+              >
+                <Images className="h-4 w-4 text-[#FF8000]" />
+                Before &amp; After Media
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  setTab(tab === "enquiries" ? "orders" : "enquiries")
+                }
+                className={`inline-flex items-center gap-1.5 rounded-md border px-3.5 py-2 text-sm font-semibold cursor-pointer ${
+                  tab === "enquiries"
+                    ? "border-[#0B2046] bg-[#0B2046] text-white"
+                    : "border-slate-300 bg-white text-[#101F38] hover:bg-slate-50"
+                }`}
               >
                 <Inbox className="h-4 w-4 text-[#1479D1]" />
-                {tab === "orders"
-                  ? `Public Enquiries (${enquiries.filter((e) => e.status === "New").length})`
-                  : "Back to Service Orders"}
+                {`Public Enquiries (${enquiries.filter((e) => e.status === "New").length})`}
               </button>
               <button
                 type="button"
@@ -176,7 +195,9 @@ export function ServicesClient({
         </div>
       </div>
 
-      {tab === "enquiries" && isAdmin ? (
+      {tab === "comparisons" && isAdmin ? (
+        <ServiceComparisonsManager initialComparisons={comparisons} />
+      ) : tab === "enquiries" && isAdmin ? (
         <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white">
           <table className="min-w-full divide-y divide-slate-200 text-sm">
             <thead className="bg-slate-50 text-left text-xs font-semibold uppercase text-slate-600">

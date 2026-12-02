@@ -33,6 +33,26 @@ Last Updated: 2026-12-02
 
 ---
 
+## Before & After Image Comparison Checklist
+
+- [x] Database/service model audit (`supabase/migrations/003_service_comparisons.sql` with RLS)
+- [x] Before/After URL fields (`before_image_url`, `after_image_url`, focal positions, title, description, alt text, display order, `is_published`)
+- [x] Admin panel integration (`ServiceComparisonsManager.tsx` inside `/admin/services` "Before & After Media" tab)
+- [x] Image URL validation (`src/lib/image-url.ts` supporting direct HTTPS & Google Drive share URLs)
+- [x] Image preview (live Before & After previews + interactive slider preview in Admin)
+- [x] Interactive comparison component (`src/components/public/BeforeAfterSlider.tsx`)
+- [x] 50/50 initial positioning (Before base, After clipped `inset(0 0 0 var(--split, 50%))`)
+- [x] Desktop drag support (Pointer Events + `requestAnimationFrame`)
+- [x] Mobile touch support (`touch-action: none` on slider container)
+- [x] Keyboard accessibility (`role="slider"`, `ArrowLeft`/`ArrowRight`/`Home`/`End`, `aria-valuenow`)
+- [x] Smooth interaction optimization (CSS `--split` custom property, zero React re-renders during drag)
+- [x] Responsive layout (`aspect-[16/10]` full-width container across desktop, tablet, mobile)
+- [x] SEO and accessibility (meaningful alt text, semantic headings, preserved URLs/metadata)
+- [x] Broken image handling (`onError` detection hides broken sliders publicly and warns in Admin)
+- [x] Final regression testing (`npm test`, `npm run lint`, `npm run typecheck`, `npm run build`)
+
+---
+
 ## Modified Files
 - `src/app/globals.css`
 - `src/app/layout.tsx`

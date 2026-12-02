@@ -10,6 +10,7 @@ import {
   stockTransferSchema,
 } from "../src/lib/validators/admin.ts";
 import { checkRateLimit } from "../src/lib/rate-limit.ts";
+import { normalizeImageUrl } from "../src/lib/image-url.ts";
 
 test("assistanceRequestSchema validates valid Dubai battery request", () => {
   const res = assistanceRequestSchema.safeParse({
@@ -98,4 +99,23 @@ test("checkRateLimit blocks requests after threshold", () => {
   assert.equal(checkRateLimit(key, 2, 10_000).allowed, true);
   assert.equal(checkRateLimit(key, 2, 10_000).allowed, true);
   assert.equal(checkRateLimit(key, 2, 10_000).allowed, false);
+});
+
+test("normalizeImageUrl handles direct HTTPS URLs and Google Drive sharing links", () => {
+  const direct = normalizeImageUrl("https://cdn.example.com/car-before.jpg");
+  assert.equal(direct.valid, true);
+  assert.equal(direct.isGoogleDrive, false);
+
+  const driveFile = normalizeImageUrl(
+    "https://drive.google.com/file/d/1AbCdEfGhIjKlMnOpQrStUvWxYz/view?usp=sharing"
+  );
+  assert.equal(driveFile.valid, true);
+  assert.equal(driveFile.isGoogleDrive, true);
+  assert.equal(
+    driveFile.url,
+    "https://drive.google.com/thumbnail?id=1AbCdEfGhIjKlMnOpQrStUvWxYz&sz=w1600"
+  );
+
+  const invalid = normalizeImageUrl("javascript:alert(1)");
+  assert.equal(invalid.valid, false);
 });
