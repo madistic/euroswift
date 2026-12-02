@@ -29,7 +29,7 @@ const DUBAI_AREAS = [
 
 export default function DubaiCoveragePage() {
   return (
-    <div className="py-12 sm:py-16">
+    <div className="py-12 sm:py-16 bg-[#FFFFFF]">
       <JsonLd
         data={buildBreadcrumbSchema([
           { name: "Home", path: "/" },
@@ -40,14 +40,15 @@ export default function DubaiCoveragePage() {
         <Breadcrumbs items={[{ label: "Dubai Coverage" }]} />
 
         <div className="mb-10">
-          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#1479D1]">
+          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-[#0072C6]">
             <MapPin className="h-4 w-4" />
-            Service Coverage — Dubai
+            Service Coverage &mdash; Dubai
           </div>
-          <h1 className="mt-2 text-3xl sm:text-4xl font-bold text-[#101F38]">
+          <h1 className="mt-2 text-3xl sm:text-4xl font-extrabold text-[#0B2046]">
             Mobile Roadside Assistance in Dubai
           </h1>
-          <p className="mt-4 text-base text-slate-600 leading-relaxed">
+          <div className="mt-3 h-1 w-16 bg-[#FF8000]" />
+          <p className="mt-4 text-base text-[#1D3D73]/90 leading-relaxed">
             EuroSwift operates dedicated mobile service vehicles in Dubai to
             deliver on-location car battery replacement, jump-start assistance,
             tyre change support, emergency fuel delivery, and locked car access
@@ -56,26 +57,26 @@ export default function DubaiCoveragePage() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
-          <div className="rounded-lg border border-slate-200 p-6 bg-slate-50">
-            <h2 className="text-lg font-bold text-[#101F38] mb-4">
+          <div className="card-brand p-6 bg-[#F4F6F9]">
+            <h2 className="text-lg font-bold text-[#0B2046] mb-4">
               Key Dubai Areas Served
             </h2>
-            <ul className="space-y-2.5 text-sm text-slate-700">
+            <ul className="space-y-2.5 text-sm text-[#0B2046]">
               {DUBAI_AREAS.map((area) => (
                 <li key={area} className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-[#1479D1] shrink-0" />
+                  <CheckCircle2 className="h-4 w-4 text-[#0072C6] shrink-0" />
                   <span>{area}</span>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="rounded-lg border border-slate-200 p-6 bg-white flex flex-col justify-between">
+          <div className="card-brand p-6 flex flex-col justify-between">
             <div>
-              <h2 className="text-lg font-bold text-[#101F38] mb-3">
+              <h2 className="text-lg font-bold text-[#0B2046] mb-3">
                 Available Services in Dubai
               </h2>
-              <ul className="space-y-2 text-sm text-slate-600 mb-6">
+              <ul className="space-y-2 text-sm text-[#1D3D73]/85 mb-6">
                 <li>&bull; Mobile Car Battery Replacement (SMF, AGM, EFB)</li>
                 <li>&bull; Flat Tyre Change &amp; Spare Wheel Fitting</li>
                 <li>&bull; Surge-Protected Jump Start Assistance</li>
@@ -85,9 +86,9 @@ export default function DubaiCoveragePage() {
             </div>
             <Link
               href="/request-assistance"
-              className="inline-flex items-center justify-center gap-2 rounded-md bg-[#F49A17] px-5 py-3 text-sm font-bold text-[#101F38] hover:bg-[#D9820B] transition-colors"
+              className="btn-primary w-full py-3"
             >
-              Request Assistance in Dubai
+              Book Assistance in Dubai
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>

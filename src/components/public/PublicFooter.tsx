@@ -1,61 +1,70 @@
 import Link from "next/link";
 import { Phone, Mail, MapPin, MessageCircle } from "lucide-react";
 import type { BusinessSettings } from "@/types/database";
+import { EuroSwiftLogo } from "@/components/public/EuroSwiftLogo";
 
 export function PublicFooter({ settings }: { settings: BusinessSettings }) {
   const cleanWa = settings.whatsapp_number?.replace(/[^0-9]/g, "");
 
   return (
-    <footer className="bg-[#101F38] text-slate-300 border-t border-slate-800">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+    <footer className="bg-[#0B2046] text-[#D0D7DE] border-t-4 border-[#FF8000]">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
           <div>
-            <div className="flex items-center gap-2.5 mb-4">
-              <div className="flex h-9 w-9 items-center justify-center rounded-md bg-[#1479D1] text-white font-bold text-lg">
-                ES
-              </div>
-              <div>
-                <span className="block text-base font-bold text-white">EUROSWIFT</span>
-                <span className="block text-[11px] uppercase tracking-wider text-[#F49A17]">
-                  Auto Services Mobile
-                </span>
-              </div>
+            <div className="mb-4">
+              <EuroSwiftLogo variant="dark" logoUrl={settings.logo_url} />
             </div>
-            <p className="text-sm text-slate-300 leading-relaxed mb-3">
+            <p className="text-sm font-medium text-white leading-relaxed mb-2.5">
               Fast Response. Reliable Service. Wherever You Need Us.
             </p>
-            <p className="text-xs text-slate-400">
-              Mobile roadside assistance and automotive battery services across Dubai and Sharjah, UAE.
+            <p className="text-xs text-[#8A95A5] leading-relaxed">
+              Mobile roadside assistance and automotive battery services across
+              Dubai and Sharjah, United Arab Emirates.
             </p>
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold text-white uppercase tracking-wider mb-4">
+            <h3 className="text-xs font-bold text-white uppercase tracking-[0.14em] mb-4 pb-2 border-b border-[#1D3D73]">
               Services
             </h3>
-            <ul className="space-y-2 text-sm">
+            <ul className="space-y-2.5 text-sm">
               <li>
-                <Link href="/services/battery-replacement" className="hover:text-[#F49A17] transition-colors">
+                <Link
+                  href="/services/battery-replacement"
+                  className="hover:text-[#00A5FF] transition-colors"
+                >
                   Battery Replacement
                 </Link>
               </li>
               <li>
-                <Link href="/services/tyre-change" className="hover:text-[#F49A17] transition-colors">
+                <Link
+                  href="/services/tyre-change"
+                  className="hover:text-[#00A5FF] transition-colors"
+                >
                   Tyre Change
                 </Link>
               </li>
               <li>
-                <Link href="/services/jump-start-assistance" className="hover:text-[#F49A17] transition-colors">
+                <Link
+                  href="/services/jump-start-assistance"
+                  className="hover:text-[#00A5FF] transition-colors"
+                >
                   Jump Start Assistance
                 </Link>
               </li>
               <li>
-                <Link href="/services/emergency-fuel-delivery" className="hover:text-[#F49A17] transition-colors">
+                <Link
+                  href="/services/emergency-fuel-delivery"
+                  className="hover:text-[#00A5FF] transition-colors"
+                >
                   Emergency Fuel Delivery
                 </Link>
               </li>
               <li>
-                <Link href="/services/locked-car-access-support" className="hover:text-[#F49A17] transition-colors">
+                <Link
+                  href="/services/locked-car-access-support"
+                  className="hover:text-[#00A5FF] transition-colors"
+                >
                   Locked Car Access Support
                 </Link>
               </li>
@@ -63,32 +72,47 @@ export function PublicFooter({ settings }: { settings: BusinessSettings }) {
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold text-white uppercase tracking-wider mb-4">
+            <h3 className="text-xs font-bold text-white uppercase tracking-[0.14em] mb-4 pb-2 border-b border-[#1D3D73]">
               Coverage &amp; Info
             </h3>
-            <ul className="space-y-2 text-sm">
+            <ul className="space-y-2.5 text-sm">
               <li>
-                <Link href="/coverage/dubai" className="hover:text-[#F49A17] transition-colors">
+                <Link
+                  href="/coverage/dubai"
+                  className="hover:text-[#00A5FF] transition-colors"
+                >
                   Dubai Roadside Coverage
                 </Link>
               </li>
               <li>
-                <Link href="/coverage/sharjah" className="hover:text-[#F49A17] transition-colors">
+                <Link
+                  href="/coverage/sharjah"
+                  className="hover:text-[#00A5FF] transition-colors"
+                >
                   Sharjah Roadside Coverage
                 </Link>
               </li>
               <li>
-                <Link href="/battery-solutions" className="hover:text-[#F49A17] transition-colors">
+                <Link
+                  href="/battery-solutions"
+                  className="hover:text-[#00A5FF] transition-colors"
+                >
                   Battery Solutions (SMF / AGM / EFB)
                 </Link>
               </li>
               <li>
-                <Link href="/how-it-works" className="hover:text-[#F49A17] transition-colors">
+                <Link
+                  href="/how-it-works"
+                  className="hover:text-[#00A5FF] transition-colors"
+                >
                   How It Works
                 </Link>
               </li>
               <li>
-                <Link href="/about" className="hover:text-[#F49A17] transition-colors">
+                <Link
+                  href="/about"
+                  className="hover:text-[#00A5FF] transition-colors"
+                >
                   About EuroSwift
                 </Link>
               </li>
@@ -96,37 +120,37 @@ export function PublicFooter({ settings }: { settings: BusinessSettings }) {
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold text-white uppercase tracking-wider mb-4">
+            <h3 className="text-xs font-bold text-white uppercase tracking-[0.14em] mb-4 pb-2 border-b border-[#1D3D73]">
               Contact &amp; Dispatch
             </h3>
             <ul className="space-y-3 text-sm">
               <li className="flex items-start gap-2.5">
-                <MapPin className="h-4 w-4 text-[#F49A17] shrink-0 mt-0.5" />
+                <MapPin className="h-4 w-4 text-[#FF8000] shrink-0 mt-0.5" />
                 <span>Dubai &amp; Sharjah, United Arab Emirates</span>
               </li>
               {settings.official_phone ? (
                 <li className="flex items-center gap-2.5">
-                  <Phone className="h-4 w-4 text-[#F49A17] shrink-0" />
+                  <Phone className="h-4 w-4 text-[#FF8000] shrink-0" />
                   <a
                     href={`tel:${settings.official_phone.replace(/\s+/g, "")}`}
-                    className="hover:text-white transition-colors"
+                    className="text-white hover:text-[#00A5FF] transition-colors"
                   >
                     {settings.official_phone}
                   </a>
                 </li>
               ) : (
-                <li className="text-xs text-slate-400">
+                <li className="text-xs text-[#8A95A5]">
                   Phone: Configurable in Admin Settings
                 </li>
               )}
               {cleanWa && (
                 <li className="flex items-center gap-2.5">
-                  <MessageCircle className="h-4 w-4 text-[#F49A17] shrink-0" />
+                  <MessageCircle className="h-4 w-4 text-[#FF8000] shrink-0" />
                   <a
                     href={`https://wa.me/${cleanWa}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-white transition-colors"
+                    className="text-white hover:text-[#00A5FF] transition-colors"
                   >
                     WhatsApp Support
                   </a>
@@ -134,10 +158,10 @@ export function PublicFooter({ settings }: { settings: BusinessSettings }) {
               )}
               {settings.business_email && (
                 <li className="flex items-center gap-2.5">
-                  <Mail className="h-4 w-4 text-[#F49A17] shrink-0" />
+                  <Mail className="h-4 w-4 text-[#FF8000] shrink-0" />
                   <a
                     href={`mailto:${settings.business_email}`}
-                    className="hover:text-white transition-colors"
+                    className="text-white hover:text-[#00A5FF] transition-colors"
                   >
                     {settings.business_email}
                   </a>
@@ -147,15 +171,22 @@ export function PublicFooter({ settings }: { settings: BusinessSettings }) {
           </div>
         </div>
 
-        <div className="mt-10 border-t border-slate-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <div className="mt-10 border-t border-[#1D3D73] pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#8A95A5]">
           <p>
-            &copy; {new Date().getFullYear()} {settings.business_name}. All rights reserved.
+            &copy; {new Date().getFullYear()} {settings.business_name}. All
+            rights reserved.
           </p>
-          <div className="flex items-center gap-4">
-            <Link href="/request-assistance" className="text-[#F49A17] hover:underline">
-              Request Assistance
+          <div className="flex items-center gap-5">
+            <Link
+              href="/request-assistance"
+              className="font-semibold text-[#FF8000] hover:text-[#FFAA00] transition-colors"
+            >
+              Book a Service
             </Link>
-            <Link href="/contact" className="hover:text-white">
+            <Link
+              href="/contact"
+              className="text-[#D0D7DE] hover:text-[#00A5FF] transition-colors"
+            >
               Contact Us
             </Link>
           </div>

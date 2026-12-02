@@ -8,24 +8,24 @@ export function Breadcrumbs({
 }) {
   return (
     <nav aria-label="Breadcrumb" className="mb-6">
-      <ol className="flex flex-wrap items-center gap-1.5 text-xs text-slate-500">
+      <ol className="flex flex-wrap items-center gap-1.5 text-xs text-[#8A95A5]">
         <li>
-          <Link href="/" className="hover:text-[#1479D1] transition-colors">
+          <Link href="/" className="hover:text-[#0072C6] transition-colors">
             Home
           </Link>
         </li>
         {items.map((item, idx) => (
           <li key={idx} className="flex items-center gap-1.5">
-            <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
+            <ChevronRight className="h-3.5 w-3.5 text-[#8A95A5]" />
             {item.href ? (
               <Link
                 href={item.href}
-                className="hover:text-[#1479D1] transition-colors"
+                className="hover:text-[#0072C6] transition-colors"
               >
                 {item.label}
               </Link>
             ) : (
-              <span className="font-medium text-[#101F38]">{item.label}</span>
+              <span className="font-semibold text-[#0B2046]">{item.label}</span>
             )}
           </li>
         ))}

@@ -46,7 +46,7 @@ const STEPS = [
 
 export default function HowItWorksPage() {
   return (
-    <div className="py-12 sm:py-16">
+    <div className="py-12 sm:py-16 bg-[#F4F6F9]">
       <JsonLd
         data={buildBreadcrumbSchema([
           { name: "Home", path: "/" },
@@ -57,28 +57,29 @@ export default function HowItWorksPage() {
         <Breadcrumbs items={[{ label: "How It Works" }]} />
 
         <div className="mb-10">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#1479D1]">
+          <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#0072C6]">
             Service Process
           </span>
-          <h1 className="mt-2 text-3xl sm:text-4xl font-bold text-[#101F38]">
+          <h1 className="mt-2 text-3xl sm:text-4xl font-extrabold text-[#0B2046]">
             How EuroSwift Mobile Assistance Works
           </h1>
+          <div className="mt-3 h-1 w-16 bg-[#FF8000]" />
         </div>
 
         <div className="space-y-4 mb-10">
           {STEPS.map((s) => (
             <div
               key={s.number}
-              className="flex items-start gap-5 rounded-lg border border-slate-200 bg-white p-6"
+              className="card-brand flex items-start gap-5 p-6"
             >
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-[#101F38] text-sm font-bold text-[#F49A17]">
-                {s.number}
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm bg-[#0B2046] text-sm font-bold text-[#FFAA00] -skew-x-6">
+                <span className="skew-x-6">{s.number}</span>
               </div>
               <div>
-                <h2 className="text-lg font-bold text-[#101F38] mb-1">
+                <h2 className="text-lg font-bold text-[#0B2046] mb-1">
                   {s.title}
                 </h2>
-                <p className="text-sm text-slate-600 leading-relaxed">
+                <p className="text-sm text-[#1D3D73]/85 leading-relaxed">
                   {s.detail}
                 </p>
               </div>
@@ -86,11 +87,8 @@ export default function HowItWorksPage() {
           ))}
         </div>
 
-        <Link
-          href="/request-assistance"
-          className="inline-flex items-center gap-2 rounded-md bg-[#F49A17] px-6 py-3 text-sm font-bold text-[#101F38] hover:bg-[#D9820B] transition-colors"
-        >
-          Request Assistance Now
+        <Link href="/request-assistance" className="btn-primary px-6 py-3">
+          Book a Service Now
           <ArrowRight className="h-4 w-4" />
         </Link>
       </div>

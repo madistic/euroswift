@@ -19,7 +19,7 @@ export default async function ContactPage() {
   const cleanWa = settings.whatsapp_number?.replace(/[^0-9]/g, "");
 
   return (
-    <div className="py-12 sm:py-16">
+    <div className="py-12 sm:py-16 bg-[#FFFFFF]">
       <JsonLd
         data={buildBreadcrumbSchema([
           { name: "Home", path: "/" },
@@ -30,13 +30,14 @@ export default async function ContactPage() {
         <Breadcrumbs items={[{ label: "Contact Us" }]} />
 
         <div className="max-w-2xl mb-10">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#1479D1]">
+          <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#0072C6]">
             Get in Touch
           </span>
-          <h1 className="mt-2 text-3xl sm:text-4xl font-bold text-[#101F38]">
+          <h1 className="mt-2 text-3xl sm:text-4xl font-extrabold text-[#0B2046]">
             Contact EuroSwift
           </h1>
-          <p className="mt-3 text-base text-slate-600">
+          <div className="mt-3 h-1 w-16 bg-[#FF8000]" />
+          <p className="mt-4 text-base text-[#1D3D73]/85">
             Reach out for roadside assistance enquiries, battery compatibility
             questions, or general support across Dubai and Sharjah.
           </p>
@@ -44,22 +45,22 @@ export default async function ContactPage() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           <div className="lg:col-span-5 space-y-4">
-            <div className="rounded-lg border border-slate-200 bg-slate-50 p-6 space-y-5">
+            <div className="card-brand bg-[#F4F6F9] p-6 space-y-5">
               <div className="flex items-start gap-3">
-                <Phone className="h-5 w-5 text-[#1479D1] shrink-0 mt-0.5" />
+                <Phone className="h-5 w-5 text-[#0072C6] shrink-0 mt-0.5" />
                 <div>
-                  <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                  <h2 className="text-xs font-bold uppercase tracking-wider text-[#8A95A5]">
                     Official Phone
                   </h2>
                   {settings.official_phone ? (
                     <a
                       href={`tel:${settings.official_phone.replace(/\s+/g, "")}`}
-                      className="text-base font-semibold text-[#101F38] hover:text-[#1479D1]"
+                      className="text-base font-semibold text-[#0B2046] hover:text-[#0072C6]"
                     >
                       {settings.official_phone}
                     </a>
                   ) : (
-                    <p className="text-sm text-slate-500">
+                    <p className="text-sm text-[#8A95A5]">
                       Pending configuration in Admin Settings
                     </p>
                   )}
@@ -67,9 +68,9 @@ export default async function ContactPage() {
               </div>
 
               <div className="flex items-start gap-3">
-                <MessageCircle className="h-5 w-5 text-[#F49A17] shrink-0 mt-0.5" />
+                <MessageCircle className="h-5 w-5 text-[#FF8000] shrink-0 mt-0.5" />
                 <div>
-                  <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                  <h2 className="text-xs font-bold uppercase tracking-wider text-[#8A95A5]">
                     Official WhatsApp
                   </h2>
                   {cleanWa ? (
@@ -77,12 +78,12 @@ export default async function ContactPage() {
                       href={`https://wa.me/${cleanWa}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-base font-semibold text-[#101F38] hover:text-[#1479D1]"
+                      className="text-base font-semibold text-[#0B2046] hover:text-[#0072C6]"
                     >
                       {settings.whatsapp_number}
                     </a>
                   ) : (
-                    <p className="text-sm text-slate-500">
+                    <p className="text-sm text-[#8A95A5]">
                       Pending configuration in Admin Settings
                     </p>
                   )}
@@ -90,20 +91,20 @@ export default async function ContactPage() {
               </div>
 
               <div className="flex items-start gap-3">
-                <Mail className="h-5 w-5 text-[#1479D1] shrink-0 mt-0.5" />
+                <Mail className="h-5 w-5 text-[#0072C6] shrink-0 mt-0.5" />
                 <div>
-                  <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                  <h2 className="text-xs font-bold uppercase tracking-wider text-[#8A95A5]">
                     Email Address
                   </h2>
                   {settings.business_email ? (
                     <a
                       href={`mailto:${settings.business_email}`}
-                      className="text-base font-semibold text-[#101F38] hover:text-[#1479D1]"
+                      className="text-base font-semibold text-[#0B2046] hover:text-[#0072C6]"
                     >
                       {settings.business_email}
                     </a>
                   ) : (
-                    <p className="text-sm text-slate-500">
+                    <p className="text-sm text-[#8A95A5]">
                       Pending configuration in Admin Settings
                     </p>
                   )}
@@ -111,24 +112,24 @@ export default async function ContactPage() {
               </div>
 
               <div className="flex items-start gap-3">
-                <MapPin className="h-5 w-5 text-[#101F38] shrink-0 mt-0.5" />
+                <MapPin className="h-5 w-5 text-[#0B2046] shrink-0 mt-0.5" />
                 <div>
-                  <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                  <h2 className="text-xs font-bold uppercase tracking-wider text-[#8A95A5]">
                     Coverage Areas
                   </h2>
-                  <p className="text-sm font-medium text-[#101F38]">
+                  <p className="text-sm font-medium text-[#0B2046]">
                     Dubai &amp; Sharjah, United Arab Emirates
                   </p>
                 </div>
               </div>
 
               <div className="flex items-start gap-3">
-                <Clock className="h-5 w-5 text-[#1479D1] shrink-0 mt-0.5" />
+                <Clock className="h-5 w-5 text-[#0072C6] shrink-0 mt-0.5" />
                 <div>
-                  <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                  <h2 className="text-xs font-bold uppercase tracking-wider text-[#8A95A5]">
                     Availability
                   </h2>
-                  <p className="text-sm font-medium text-[#101F38]">
+                  <p className="text-sm font-medium text-[#0B2046]">
                     {settings.availability_text || "24/7 Roadside Assistance"}
                   </p>
                 </div>

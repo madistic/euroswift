@@ -41,10 +41,10 @@ export function ContactForm() {
 
   if (submitted) {
     return (
-      <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-6 text-center">
+      <div className="card-brand border-emerald-200 bg-emerald-50 p-6 text-center">
         <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-600 mb-2" />
-        <h3 className="text-lg font-bold text-[#101F38] mb-1">Message Sent</h3>
-        <p className="text-sm text-slate-700 mb-4">
+        <h3 className="text-lg font-bold text-[#0B2046] mb-1">Message Sent</h3>
+        <p className="text-sm text-[#1D3D73] mb-4">
           Thank you for contacting EuroSwift. Our team will get back to you
           shortly.
         </p>
@@ -54,7 +54,7 @@ export function ContactForm() {
             setSubmitted(false);
             setForm({ customer_name: "", phone: "", email: "", message: "" });
           }}
-          className="text-sm font-semibold text-[#1479D1] hover:underline"
+          className="text-sm font-semibold text-[#0072C6] hover:underline cursor-pointer"
         >
           Send another message
         </button>
@@ -63,10 +63,7 @@ export function ContactForm() {
   }
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="rounded-lg border border-slate-200 bg-white p-6 space-y-4 shadow-xs"
-    >
+    <form onSubmit={handleSubmit} className="card-brand p-6 space-y-4">
       {error && (
         <div className="flex items-start gap-2 rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-700">
           <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
@@ -75,65 +72,57 @@ export function ContactForm() {
       )}
 
       <div>
-        <label className="block text-xs font-semibold text-slate-700 mb-1">
-          Full Name *
-        </label>
+        <label className="label-brand">Full Name *</label>
         <input
           type="text"
           required
           value={form.customer_name}
           onChange={(e) => setForm({ ...form, customer_name: e.target.value })}
           placeholder="Your name"
-          className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+          className="input-brand"
         />
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label className="block text-xs font-semibold text-slate-700 mb-1">
-            Phone Number *
-          </label>
+          <label className="label-brand">Phone Number *</label>
           <input
             type="tel"
             required
             value={form.phone}
             onChange={(e) => setForm({ ...form, phone: e.target.value })}
             placeholder="+971 50 XXX XXXX"
-            className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+            className="input-brand"
           />
         </div>
         <div>
-          <label className="block text-xs font-semibold text-slate-700 mb-1">
-            Email (Optional)
-          </label>
+          <label className="label-brand">Email (Optional)</label>
           <input
             type="email"
             value={form.email}
             onChange={(e) => setForm({ ...form, email: e.target.value })}
             placeholder="name@example.com"
-            className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+            className="input-brand"
           />
         </div>
       </div>
 
       <div>
-        <label className="block text-xs font-semibold text-slate-700 mb-1">
-          Message *
-        </label>
+        <label className="label-brand">Message *</label>
         <textarea
           rows={4}
           required
           value={form.message}
           onChange={(e) => setForm({ ...form, message: e.target.value })}
           placeholder="How can we assist you?"
-          className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+          className="textarea-brand"
         />
       </div>
 
       <button
         type="submit"
         disabled={submitting}
-        className="inline-flex items-center justify-center gap-2 rounded-md bg-[#1479D1] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0F62AC] disabled:opacity-60 cursor-pointer"
+        className="btn-primary w-full sm:w-auto px-6 py-2.5"
       >
         {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
         {submitting ? "Sending..." : "Send Message"}

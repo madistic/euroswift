@@ -1,9 +1,11 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { Menu, X, Phone, ShieldCheck } from "lucide-react";
+import { Menu, X, Phone, ShieldCheck, ArrowRight } from "lucide-react";
 import type { BusinessSettings } from "@/types/database";
+import { EuroSwiftLogo } from "@/components/public/EuroSwiftLogo";
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
@@ -17,24 +19,32 @@ const NAV_LINKS = [
 ];
 
 export function PublicHeader({ settings }: { settings: BusinessSettings }) {
+  const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  const isActiveLink = (href: string) => {
+    if (href === "/") return pathname === "/";
+    return pathname.startsWith(href);
+  };
+
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-sm">
+    <header className="sticky top-0 z-40 border-b border-[#D0D7DE] bg-[#FFFFFF]">
       {/* Top utility bar */}
-      <div className="bg-[#101F38] text-white text-xs py-2 px-4">
+      <div className="bg-[#0B2046] text-white text-xs py-2 px-4 border-b border-[#1D3D73]">
         <div className="mx-auto max-w-7xl flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <ShieldCheck className="h-3.5 w-3.5 text-[#F49A17]" />
-            <span>{settings.availability_text || "24/7 Roadside Assistance"} — Dubai &amp; Sharjah</span>
+            <ShieldCheck className="h-3.5 w-3.5 text-[#FF8000] shrink-0" />
+            <span className="font-medium tracking-wide">
+              {settings.availability_text || "24/7 Roadside Assistance"} &mdash; Dubai &amp; Sharjah
+            </span>
           </div>
           <div className="flex items-center gap-4">
             {settings.official_phone && (
               <a
                 href={`tel:${settings.official_phone.replace(/\s+/g, "")}`}
-                className="inline-flex items-center gap-1.5 font-medium hover:text-[#F49A17] transition-colors"
+                className="inline-flex items-center gap-1.5 font-semibold text-white hover:text-[#FFAA00] transition-colors"
               >
-                <Phone className="h-3.5 w-3.5 text-[#F49A17]" />
+                <Phone className="h-3.5 w-3.5 text-[#FF8000]" />
                 {settings.official_phone}
               </a>
             )}
@@ -44,73 +54,92 @@ export function PublicHeader({ settings }: { settings: BusinessSettings }) {
 
       {/* Main navigation */}
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex h-16 items-center justify-between">
-          <Link href="/" className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-md bg-[#101F38] text-white font-bold text-lg tracking-tight">
-              ES
-            </div>
-            <div>
-              <span className="block text-base font-bold tracking-tight text-[#101F38]">
-                EUROSWIFT
-              </span>
-              <span className="block text-[11px] font-medium uppercase tracking-wider text-[#1479D1]">
-                Auto Services Mobile
-              </span>
-            </div>
+        <div className="flex h-16 sm:h-18 items-center justify-between gap-4">
+          <Link
+            href="/"
+            className="py-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0072C6] rounded-sm"
+            aria-label="EUROSWIFT Home"
+          >
+            <EuroSwiftLogo variant="light" logoUrl={settings.logo_url} />
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-6">
-            {NAV_LINKS.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="text-sm font-medium text-slate-700 hover:text-[#1479D1] transition-colors"
-              >
-                {link.label}
-              </Link>
-            ))}
+          <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-6">
+            {NAV_LINKS.map((link) => {
+              const active = isActiveLink(link.href);
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={`relative py-2 text-sm font-semibold transition-colors duration-200 ${
+                    active
+                      ? "text-[#0072C6]"
+                      : "text-[#0B2046] hover:text-[#0072C6]"
+                  }`}
+                >
+                  {link.label}
+                  {active && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-x-0 -bottom-0.5 h-0.5 bg-[#FF8000]"
+                    />
+                  )}
+                </Link>
+              );
+            })}
           </nav>
 
           <div className="hidden lg:flex items-center gap-3">
             <Link
               href="/request-assistance"
-              className="rounded-md bg-[#F49A17] px-4 py-2.5 text-sm font-semibold text-[#101F38] hover:bg-[#D9820B] transition-colors shadow-xs"
+              className="btn-primary px-5 py-2.5 text-sm"
             >
-              Request Assistance
+              Book a Service
+              <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
 
           <button
             type="button"
-            aria-label="Toggle menu"
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="lg:hidden rounded-md p-2 text-slate-700 hover:bg-slate-100"
+            className="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-md border border-[#D0D7DE] text-[#0B2046] hover:border-[#0072C6] hover:text-[#0072C6] transition-colors"
           >
-            {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
       </div>
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div className="lg:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-2">
-          {NAV_LINKS.map((link) => (
+        <div className="lg:hidden border-t border-[#D0D7DE] bg-[#FFFFFF] px-4 py-4 space-y-1.5 shadow-md">
+          {NAV_LINKS.map((link) => {
+            const active = isActiveLink(link.href);
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setMobileOpen(false)}
+                className={`block rounded-md px-3.5 py-2.5 text-sm font-semibold transition-colors ${
+                  active
+                    ? "bg-[#F4F6F9] text-[#0072C6] border-l-4 border-[#FF8000]"
+                    : "text-[#0B2046] hover:bg-[#F4F6F9] hover:text-[#0072C6]"
+                }`}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
+          <div className="pt-2">
             <Link
-              key={link.href}
-              href={link.href}
+              href="/request-assistance"
               onClick={() => setMobileOpen(false)}
-              className="block rounded-md px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-[#1479D1]"
+              className="btn-primary w-full py-3 text-center"
             >
-              {link.label}
+              Book a Service
+              <ArrowRight className="h-4 w-4" />
             </Link>
-          ))}
-          <Link
-            href="/request-assistance"
-            onClick={() => setMobileOpen(false)}
-            className="mt-2 block w-full rounded-md bg-[#F49A17] px-4 py-2.5 text-center text-sm font-semibold text-[#101F38]"
-          >
-            Request Assistance
-          </Link>
+          </div>
         </div>
       )}
     </header>

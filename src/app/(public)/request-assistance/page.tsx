@@ -37,7 +37,7 @@ export default async function RequestAssistancePage({
       : "Battery Replacement";
 
   return (
-    <div className="py-12 sm:py-16 bg-slate-50">
+    <div className="py-12 sm:py-16 bg-[#F4F6F9]">
       <JsonLd
         data={buildBreadcrumbSchema([
           { name: "Home", path: "/" },
@@ -48,13 +48,14 @@ export default async function RequestAssistancePage({
         <Breadcrumbs items={[{ label: "Request Assistance" }]} />
 
         <div className="mb-8">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#1479D1]">
+          <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#0072C6]">
             24/7 Mobile Dispatch
           </span>
-          <h1 className="mt-2 text-3xl sm:text-4xl font-bold text-[#101F38]">
+          <h1 className="mt-2 text-3xl sm:text-4xl font-extrabold text-[#0B2046]">
             Request Roadside Assistance
           </h1>
-          <p className="mt-3 text-sm sm:text-base text-slate-600">
+          <div className="mt-3 h-1 w-16 bg-[#FF8000]" />
+          <p className="mt-4 text-sm sm:text-base text-[#1D3D73]/85">
             Provide your location and vehicle details below. Your request is
             logged directly with our dispatch team in Dubai &amp; Sharjah.
           </p>

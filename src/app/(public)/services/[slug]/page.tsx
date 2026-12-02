@@ -66,7 +66,7 @@ export default async function ServiceDetailPage({
   };
 
   return (
-    <div className="py-12 sm:py-16">
+    <div className="py-12 sm:py-16 bg-[#FFFFFF]">
       <JsonLd data={serviceJsonLd} />
       <JsonLd data={faqJsonLd} />
       <JsonLd
@@ -87,27 +87,28 @@ export default async function ServiceDetailPage({
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-12">
           <div className="lg:col-span-7">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#1479D1]">
+            <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#0072C6]">
               Mobile Service
             </span>
-            <h1 className="mt-2 text-3xl sm:text-4xl font-bold text-[#101F38]">
+            <h1 className="mt-2 text-3xl sm:text-4xl font-extrabold text-[#0B2046]">
               {service.title} in Dubai &amp; Sharjah
             </h1>
-            <p className="mt-4 text-base text-slate-600 leading-relaxed">
+            <div className="mt-3 h-1 w-16 bg-[#FF8000]" />
+            <p className="mt-4 text-base text-[#1D3D73]/90 leading-relaxed">
               {service.intro}
             </p>
             <div className="mt-6">
               <Link
                 href={`/request-assistance?service=${encodeURIComponent(service.title)}`}
-                className="inline-flex items-center gap-2 rounded-md bg-[#F49A17] px-6 py-3 text-sm font-bold text-[#101F38] hover:bg-[#D9820B] transition-colors"
+                className="btn-primary px-6 py-3"
               >
-                Request {service.title}
+                Book {service.title}
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
           </div>
           <div className="lg:col-span-5">
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-slate-200">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-md border border-[#D0D7DE] shadow-sm">
               <Image
                 src={service.image}
                 alt={service.imageAlt}
@@ -120,14 +121,17 @@ export default async function ServiceDetailPage({
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
-          <section className="rounded-lg border border-slate-200 p-6 bg-slate-50">
-            <h2 className="text-xl font-bold text-[#101F38] mb-4">
+          <section className="card-brand p-6 bg-[#F4F6F9]">
+            <h2 className="text-xl font-bold text-[#0B2046] mb-4">
               How the Service Works
             </h2>
             <ol className="space-y-3">
               {service.howItWorks.map((step, index) => (
-                <li key={index} className="flex items-start gap-3 text-sm text-slate-700">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#101F38] text-xs font-bold text-white">
+                <li
+                  key={index}
+                  className="flex items-start gap-3 text-sm text-[#0B2046]"
+                >
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-sm bg-[#0B2046] text-xs font-bold text-[#FFAA00]">
                     {index + 1}
                   </span>
                   <span>{step}</span>
@@ -136,39 +140,39 @@ export default async function ServiceDetailPage({
             </ol>
           </section>
 
-          <section className="rounded-lg border border-slate-200 p-6 bg-white">
-            <h2 className="text-xl font-bold text-[#101F38] mb-4">
+          <section className="card-brand p-6">
+            <h2 className="text-xl font-bold text-[#0B2046] mb-4">
               Key Benefits
             </h2>
             <ul className="space-y-3">
               {service.benefits.map((benefit, index) => (
-                <li key={index} className="flex items-start gap-2.5 text-sm text-slate-700">
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-[#1479D1] mt-0.5" />
+                <li
+                  key={index}
+                  className="flex items-start gap-2.5 text-sm text-[#0B2046]"
+                >
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-[#0072C6] mt-0.5" />
                   <span>{benefit}</span>
                 </li>
               ))}
             </ul>
-            <div className="mt-6 pt-4 border-t border-slate-100 flex items-start gap-2 text-xs text-slate-600">
-              <MapPin className="h-4 w-4 text-[#F49A17] shrink-0 mt-0.5" />
+            <div className="mt-6 pt-4 border-t border-[#D0D7DE] flex items-start gap-2 text-xs text-[#1D3D73]">
+              <MapPin className="h-4 w-4 text-[#FF8000] shrink-0 mt-0.5" />
               <span>{service.coverageNote}</span>
             </div>
           </section>
         </div>
 
         <section className="mb-12">
-          <h2 className="text-2xl font-bold text-[#101F38] mb-5">
+          <h2 className="text-2xl font-bold text-[#0B2046] mb-5">
             Frequently Asked Questions
           </h2>
           <div className="space-y-4">
             {service.faqs.map((faq, index) => (
-              <div
-                key={index}
-                className="rounded-lg border border-slate-200 bg-white p-5"
-              >
-                <h3 className="text-base font-bold text-[#101F38] mb-1.5">
+              <div key={index} className="card-brand p-5">
+                <h3 className="text-base font-bold text-[#0B2046] mb-1.5">
                   {faq.question}
                 </h3>
-                <p className="text-sm text-slate-600 leading-relaxed">
+                <p className="text-sm text-[#1D3D73]/85 leading-relaxed">
                   {faq.answer}
                 </p>
               </div>

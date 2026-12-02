@@ -15,7 +15,7 @@ export const metadata = buildPageMetadata({
 
 export default function ServicesOverviewPage() {
   return (
-    <div className="py-12 sm:py-16">
+    <div className="py-12 sm:py-16 bg-[#F4F6F9]">
       <JsonLd
         data={buildBreadcrumbSchema([
           { name: "Home", path: "/" },
@@ -26,13 +26,14 @@ export default function ServicesOverviewPage() {
         <Breadcrumbs items={[{ label: "Services" }]} />
 
         <div className="max-w-2xl mb-10">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#1479D1]">
+          <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#0072C6]">
             Our Capabilities
           </span>
-          <h1 className="mt-2 text-3xl sm:text-4xl font-bold text-[#101F38]">
+          <h1 className="mt-2 text-3xl sm:text-4xl font-extrabold text-[#0B2046]">
             Mobile Automotive &amp; Roadside Services
           </h1>
-          <p className="mt-3 text-base text-slate-600">
+          <div className="mt-3 h-1 w-16 bg-[#FF8000]" />
+          <p className="mt-4 text-base text-[#1D3D73]/85">
             Equipped mobile units operating across Dubai and Sharjah to resolve
             common roadside breakdowns directly at your location.
           </p>
@@ -42,37 +43,37 @@ export default function ServicesOverviewPage() {
           {SERVICES_DATA.map((service) => (
             <article
               key={service.slug}
-              className="flex flex-col overflow-hidden rounded-lg border border-slate-200 bg-white shadow-xs"
+              className="card-brand flex flex-col overflow-hidden group"
             >
-              <div className="relative h-52 w-full bg-slate-100">
+              <div className="relative h-52 w-full bg-[#F4F6F9] overflow-hidden">
                 <Image
                   src={service.image}
                   alt={service.imageAlt}
                   fill
-                  className="object-cover"
+                  className="object-cover transition-transform duration-300 group-hover:scale-105"
                   sizes="(max-width: 768px) 100vw, 33vw"
                 />
               </div>
               <div className="flex flex-1 flex-col p-6">
-                <h2 className="text-xl font-bold text-[#101F38] mb-2">
+                <h2 className="text-xl font-bold text-[#0B2046] mb-2">
                   {service.title}
                 </h2>
-                <p className="text-sm text-slate-600 leading-relaxed flex-1 mb-5">
+                <p className="text-sm text-[#1D3D73]/85 leading-relaxed flex-1 mb-5">
                   {service.shortDescription}
                 </p>
-                <div className="flex items-center justify-between pt-4 border-t border-slate-100">
+                <div className="flex items-center justify-between pt-4 border-t border-[#D0D7DE]">
                   <Link
                     href={`/services/${service.slug}`}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1479D1] hover:underline"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0072C6] hover:text-[#0B2046] transition-colors"
                   >
                     Service Details
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                   <Link
                     href={`/request-assistance?service=${encodeURIComponent(service.title)}`}
-                    className="text-xs font-bold uppercase tracking-wider text-[#F49A17] hover:underline"
+                    className="text-xs font-bold uppercase tracking-wider text-[#FF8000] hover:text-[#E06D00] transition-colors"
                   >
-                    Request
+                    Book Now
                   </Link>
                 </div>
               </div>
