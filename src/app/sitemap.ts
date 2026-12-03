@@ -1,16 +1,17 @@
 import type { MetadataRoute } from "next";
 import { getSiteUrl } from "@/lib/seo/metadata";
 import { SERVICES_DATA } from "@/lib/services-data";
+import { SUPPORTED_LOCALES } from "@/lib/i18n/config";
 
 /**
- * XML Sitemap — ONLY public, indexable website URLs.
+ * XML Sitemap — ONLY public, indexable website URLs in both English (/en) and Arabic (/ar).
  * Never includes /admin, /login, /api, or private routes.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = getSiteUrl();
   const lastModified = new Date();
 
-  const staticPublicRoutes = [
+  const staticPublicPaths = [
     "/",
     "/about",
     "/services",
@@ -22,12 +23,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/request-assistance",
   ];
 
-  const serviceRoutes = SERVICES_DATA.map((s) => `/services/${s.slug}`);
+  const servicePaths = SERVICES_DATA.map((s) => `/services/${s.slug}`);
+  const allPaths = [...staticPublicPaths, ...servicePaths];
 
-  return [...staticPublicRoutes, ...serviceRoutes].map((route) => ({
-    url: `${baseUrl}${route === "/" ? "" : route}`,
-    lastModified,
-    changeFrequency: route === "/" ? "weekly" : "monthly",
-    priority: route === "/" ? 1.0 : 0.8,
-  }));
+  return SUPPORTED_LOCALES.flatMap((locale) =>
+    allPaths.map((path) => {
+      const suffix = path === "/" ? "" : path;
+      return {
+        url: `${baseUrl}/${locale}${suffix}`,
+        lastModified,
+        changeFrequency: path === "/" ? "weekly" : "monthly",
+        priority: path === "/" ? 1.0 : 0.8,
+        alternates: {
+          languages: {
+            en: `${baseUrl}/en${suffix}`,
+            ar: `${baseUrl}/ar${suffix}`,
+          },
+        },
+      };
+    })
+  );
 }

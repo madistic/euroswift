@@ -2,25 +2,27 @@
 
 import { useEffect, useRef, useState } from "react";
 import { MessageCircle, X, ExternalLink } from "lucide-react";
-
-const DEFAULT_MESSAGE =
-  "Hello EuroSwift, I would like to request roadside assistance.";
+import type { Locale } from "@/lib/i18n/config";
+import { getDictionary } from "@/lib/i18n/dictionaries";
 
 const WHATSAPP_NUMBER = "971558966404";
 
 export function ConnectNowWidget({
   whatsappNumber,
+  locale = "en",
 }: {
   whatsappNumber?: string | null;
+  locale?: Locale;
 }) {
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
+  const t = getDictionary(locale).connectWidget;
 
   const cleanWa = (whatsappNumber || WHATSAPP_NUMBER)
     .replace(/[^0-9]/g, "")
     .replace(/^9710/, "971");
 
-  const whatsappUrl = `https://wa.me/${cleanWa}?text=${encodeURIComponent(DEFAULT_MESSAGE)}`;
+  const whatsappUrl = `https://wa.me/${cleanWa}?text=${encodeURIComponent(t.defaultWaMsg)}`;
   const facebookUrl = `https://www.facebook.com/`;
   const instagramUrl = `https://www.instagram.com/`;
 
@@ -62,16 +64,14 @@ export function ConnectNowWidget({
         <div
           id="connect-now-menu"
           role="menu"
-          aria-label="Social and messaging channels"
+          aria-label={t.title}
           className="w-64 rounded-md border border-[#D0D7DE] bg-[#FFFFFF] p-2 shadow-lg"
         >
           <div className="px-2.5 py-1.5 border-b border-[#D0D7DE] mb-1.5">
             <div className="text-xs font-bold uppercase tracking-wider text-[#0B2046]">
-              Connect with EuroSwift
+              {t.title}
             </div>
-            <div className="text-[11px] text-[#8A95A5]">
-              Fast roadside support
-            </div>
+            <div className="text-[11px] text-[#8A95A5]">{t.subtitle}</div>
           </div>
 
           <a
@@ -86,7 +86,7 @@ export function ConnectNowWidget({
               <span className="flex h-7 w-7 items-center justify-center rounded-full bg-emerald-600 text-white text-xs font-bold">
                 WA
               </span>
-              <span>WhatsApp</span>
+              <span>{t.whatsapp}</span>
             </span>
             <ExternalLink className="h-3.5 w-3.5 text-[#8A95A5]" />
           </a>
@@ -103,7 +103,7 @@ export function ConnectNowWidget({
               <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#1877F2] text-white text-xs font-bold">
                 f
               </span>
-              <span>Facebook</span>
+              <span>{t.facebook}</span>
             </span>
             <ExternalLink className="h-3.5 w-3.5 text-[#8A95A5]" />
           </a>
@@ -120,7 +120,7 @@ export function ConnectNowWidget({
               <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#E4405F] text-white text-xs font-bold">
                 IG
               </span>
-              <span>Instagram</span>
+              <span>{t.instagram}</span>
             </span>
             <ExternalLink className="h-3.5 w-3.5 text-[#8A95A5]" />
           </a>
@@ -131,7 +131,7 @@ export function ConnectNowWidget({
         type="button"
         aria-expanded={open}
         aria-controls="connect-now-menu"
-        aria-label={open ? "Close Connect Now menu" : "Open Connect Now menu"}
+        aria-label={t.button}
         onClick={() => setOpen((prev) => !prev)}
         className="inline-flex items-center gap-2 rounded-full bg-[#0B2046] border-2 border-[#FF8000] px-4 py-2.5 text-sm font-semibold text-white shadow-md hover:bg-[#1D3D73] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF8000]"
       >
@@ -140,7 +140,7 @@ export function ConnectNowWidget({
         ) : (
           <MessageCircle className="h-4 w-4 text-[#FF8000]" />
         )}
-        <span>Connect Now</span>
+        <span>{t.button}</span>
       </button>
     </div>
   );

@@ -39,8 +39,8 @@ Last Updated: 2026-12-02
 | 20 | Admin Settings | COMPLETED | `/admin/settings`, official contact info, currency, warranty, battery brands |
 | 21 | Supabase Database | COMPLETED | `supabase/migrations/001_initial_schema.sql` & `002_rls_and_rpcs.sql` |
 | 22 | RLS Policies | COMPLETED | Role-based RLS for `admin`, `warehouse_manager`, `technician` |
-| 23 | SEO | COMPLETED | Unique metadata, canonicals, OG, Twitter, JSON-LD, semantic HTML |
-| 24 | Sitemap | COMPLETED | `src/app/sitemap.ts` (public indexable routes only) |
+| 23 | SEO | COMPLETED | Localized EN/AR metadata, canonicals, `hreflang`, OG, JSON-LD, semantic HTML |
+| 24 | Sitemap | COMPLETED | `src/app/sitemap.ts` (public `/en` & `/ar` indexable routes only) |
 | 25 | Robots.txt | COMPLETED | `src/app/robots.ts` (disallows `/admin`, `/api`, `/login`, `/dashboard`) |
 | 26 | Performance | COMPLETED | Next/Image optimization, server components, responsive layouts |
 | 27 | Testing | IN PROGRESS | `tsc --noEmit` & `next build` verification; live Supabase E2E testing pending env setup |

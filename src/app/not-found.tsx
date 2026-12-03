@@ -1,7 +1,14 @@
 import Link from "next/link";
+import { headers } from "next/headers";
 import { ArrowLeft, AlertTriangle } from "lucide-react";
+import { getDictionary } from "@/lib/i18n/dictionaries";
+import { localizePath } from "@/lib/i18n/config";
 
-export default function NotFound() {
+export default async function NotFound() {
+  const headerList = await headers();
+  const locale = headerList.get("x-locale") === "ar" ? "ar" : "en";
+  const dict = getDictionary(locale);
+
   return (
     <main className="min-h-screen flex items-center justify-center bg-[#F4F6F9] px-4">
       <div className="card-brand max-w-md w-full p-8 text-center">
@@ -9,18 +16,19 @@ export default function NotFound() {
           <AlertTriangle className="h-6 w-6" />
         </div>
         <h1 className="text-2xl font-bold text-[#0B2046] mb-2">
-          Page Not Found
+          {dict.notFound.title}
         </h1>
-        <p className="text-sm text-[#1D3D73]/85 mb-6">
-          The page you are looking for does not exist or may have been moved.
-        </p>
+        <p className="text-sm text-[#1D3D73]/85 mb-6">{dict.notFound.desc}</p>
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
-          <Link href="/" className="btn-secondary-navy">
-            <ArrowLeft className="h-4 w-4" />
-            Back to Home
+          <Link href={localizePath(locale, "/")} className="btn-secondary-navy">
+            <ArrowLeft className="h-4 w-4 rtl:rotate-180" />
+            {dict.notFound.backHome}
           </Link>
-          <Link href="/request-assistance" className="btn-primary">
-            Book a Service
+          <Link
+            href={localizePath(locale, "/request-assistance")}
+            className="btn-primary"
+          >
+            {dict.nav.bookService}
           </Link>
         </div>
       </div>

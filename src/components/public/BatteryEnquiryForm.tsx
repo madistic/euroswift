@@ -2,8 +2,14 @@
 
 import { useState } from "react";
 import { CheckCircle2, Loader2, AlertCircle } from "lucide-react";
+import type { Locale } from "@/lib/i18n/config";
+import { getDictionary } from "@/lib/i18n/dictionaries";
 
-export function BatteryEnquiryForm() {
+export function BatteryEnquiryForm({ locale = "en" }: { locale?: Locale }) {
+  const dict = getDictionary(locale);
+  const t = dict.forms.batteryEnquiry;
+  const errDict = dict.forms.assistance;
+
   const [form, setForm] = useState({
     vehicle_make: "",
     vehicle_model: "",
@@ -31,12 +37,12 @@ export function BatteryEnquiryForm() {
       });
       const data = await res.json();
       if (!res.ok) {
-        setError(data.error || "Please check your details and try again.");
+        setError(data.error || errDict.genericError);
       } else {
         setSubmitted(true);
       }
     } catch {
-      setError("Network error. Please try again.");
+      setError(errDict.networkError);
     } finally {
       setSubmitting(false);
     }
@@ -47,18 +53,15 @@ export function BatteryEnquiryForm() {
       <div className="card-brand border-emerald-200 bg-emerald-50 p-6 text-center">
         <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-600 mb-2" />
         <h3 className="text-lg font-bold text-[#0B2046] mb-1">
-          Battery Enquiry Submitted
+          {t.successTitle}
         </h3>
-        <p className="text-sm text-[#1D3D73] mb-4">
-          Thank you. Our technical team will review your vehicle specifications
-          and contact you with compatible battery options.
-        </p>
+        <p className="text-sm text-[#1D3D73] mb-4">{t.successDesc}</p>
         <button
           type="button"
           onClick={() => setSubmitted(false)}
           className="text-sm font-semibold text-[#0072C6] hover:underline cursor-pointer"
         >
-          Send another enquiry
+          {t.another}
         </button>
       </div>
     );
@@ -75,18 +78,18 @@ export function BatteryEnquiryForm() {
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div>
-          <label className="label-brand">Vehicle Make *</label>
+          <label className="label-brand">{t.make}</label>
           <input
             type="text"
             required
             value={form.vehicle_make}
             onChange={(e) => setForm({ ...form, vehicle_make: e.target.value })}
-            placeholder="e.g. Mercedes-Benz"
+            placeholder={t.makePh}
             className="input-brand"
           />
         </div>
         <div>
-          <label className="label-brand">Vehicle Model *</label>
+          <label className="label-brand">{t.model}</label>
           <input
             type="text"
             required
@@ -94,13 +97,14 @@ export function BatteryEnquiryForm() {
             onChange={(e) =>
               setForm({ ...form, vehicle_model: e.target.value })
             }
-            placeholder="e.g. C200"
+            placeholder={t.modelPh}
             className="input-brand"
           />
         </div>
         <div>
-          <label className="label-brand">Vehicle Year *</label>
+          <label className="label-brand">{t.year}</label>
           <input
+            dir="ltr"
             type="number"
             required
             min={1960}
@@ -116,7 +120,7 @@ export function BatteryEnquiryForm() {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label className="label-brand">Current Battery Type (Optional)</label>
+          <label className="label-brand">{t.currentType}</label>
           <select
             value={form.current_battery_type}
             onChange={(e) =>
@@ -124,14 +128,14 @@ export function BatteryEnquiryForm() {
             }
             className="input-brand"
           >
-            <option value="">Not sure</option>
+            <option value="">{t.notSure}</option>
             <option value="SMF">SMF</option>
             <option value="AGM">AGM</option>
             <option value="EFB">EFB</option>
           </select>
         </div>
         <div>
-          <label className="label-brand">Customer Name *</label>
+          <label className="label-brand">{t.name}</label>
           <input
             type="text"
             required
@@ -139,15 +143,16 @@ export function BatteryEnquiryForm() {
             onChange={(e) =>
               setForm({ ...form, customer_name: e.target.value })
             }
-            placeholder="Your name"
+            placeholder={t.namePh}
             className="input-brand"
           />
         </div>
       </div>
 
       <div>
-        <label className="label-brand">Phone Number *</label>
+        <label className="label-brand">{t.phone}</label>
         <input
+          dir="ltr"
           type="tel"
           required
           value={form.phone}
@@ -158,7 +163,7 @@ export function BatteryEnquiryForm() {
       </div>
 
       <div>
-        <label className="label-brand">Required Battery Information *</label>
+        <label className="label-brand">{t.info}</label>
         <textarea
           rows={3}
           required
@@ -166,7 +171,7 @@ export function BatteryEnquiryForm() {
           onChange={(e) =>
             setForm({ ...form, required_battery_info: e.target.value })
           }
-          placeholder="Capacity (Ah), symptoms, or location in Dubai / Sharjah"
+          placeholder={t.infoPh}
           className="textarea-brand"
         />
       </div>
@@ -177,7 +182,7 @@ export function BatteryEnquiryForm() {
         className="btn-primary w-full sm:w-auto px-6 py-2.5"
       >
         {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
-        {submitting ? "Sending Enquiry..." : "Submit Battery Enquiry"}
+        {submitting ? t.submitting : t.submit}
       </button>
     </form>
   );

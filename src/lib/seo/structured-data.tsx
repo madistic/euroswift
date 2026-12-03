@@ -1,4 +1,5 @@
 import type { BusinessSettings } from "@/types/database";
+import type { Locale } from "@/lib/i18n/config";
 import { getSiteUrl } from "@/lib/seo/metadata";
 
 export function JsonLd({ data }: { data: Record<string, unknown> }) {
@@ -10,16 +11,28 @@ export function JsonLd({ data }: { data: Record<string, unknown> }) {
   );
 }
 
-export function buildLocalBusinessSchema(settings: BusinessSettings) {
+export function buildLocalBusinessSchema(
+  settings: BusinessSettings,
+  locale: Locale = "en"
+) {
   const siteUrl = getSiteUrl();
   return {
     "@context": "https://schema.org",
     "@type": "AutomotiveBusiness",
-    name: settings.business_name,
-    url: siteUrl,
-    slogan: "Fast Response. Reliable Service. Wherever You Need Us.",
+    name:
+      locale === "ar"
+        ? "يوروسويفت – خدمات السيارات المتنقلة"
+        : settings.business_name,
+    url: `${siteUrl}/${locale}`,
+    inLanguage: locale,
+    slogan:
+      locale === "ar"
+        ? "استجابة سريعة. خدمة موثوقة. أينما كنتم."
+        : "Fast Response. Reliable Service. Wherever You Need Us.",
     description:
-      "Mobile automotive services and 24/7 roadside assistance across Dubai and Sharjah, United Arab Emirates.",
+      locale === "ar"
+        ? "خدمات المساعدة على الطريق المتنقلة وتبديل بطاريات السيارات على مدار الساعة في دبي والشارقة، الإمارات العربية المتحدة."
+        : "Mobile automotive services and 24/7 roadside assistance across Dubai and Sharjah, United Arab Emirates.",
     ...(settings.official_phone ? { telephone: settings.official_phone } : {}),
     ...(settings.business_email ? { email: settings.business_email } : {}),
     areaServed: [
@@ -34,18 +47,26 @@ export function buildLocalBusinessSchema(settings: BusinessSettings) {
   };
 }
 
-export function buildWebsiteSchema(settings: BusinessSettings) {
+export function buildWebsiteSchema(
+  settings: BusinessSettings,
+  locale: Locale = "en"
+) {
   const siteUrl = getSiteUrl();
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: settings.business_name,
-    url: siteUrl,
+    name:
+      locale === "ar"
+        ? "يوروسويفت – خدمات السيارات المتنقلة"
+        : settings.business_name,
+    url: `${siteUrl}/${locale}`,
+    inLanguage: locale,
   };
 }
 
 export function buildBreadcrumbSchema(
-  items: { name: string; path: string }[]
+  items: { name: string; path: string }[],
+  locale: Locale = "en"
 ) {
   const siteUrl = getSiteUrl();
   return {
@@ -55,7 +76,7 @@ export function buildBreadcrumbSchema(
       "@type": "ListItem",
       position: idx + 1,
       name: item.name,
-      item: `${siteUrl}${item.path === "/" ? "" : item.path}`,
+      item: `${siteUrl}/${locale}${item.path === "/" ? "" : item.path}`,
     })),
   };
 }

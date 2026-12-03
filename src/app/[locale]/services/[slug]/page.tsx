@@ -9,22 +9,36 @@ import { Breadcrumbs } from "@/components/public/Breadcrumbs";
 import { JsonLd, buildBreadcrumbSchema } from "@/lib/seo/structured-data";
 import { getPublishedComparisonBySlug } from "@/lib/service-comparisons";
 import { BeforeAfterSlider } from "@/components/public/BeforeAfterSlider";
+import {
+  isValidLocale,
+  localizePath,
+  SUPPORTED_LOCALES,
+  type Locale,
+} from "@/lib/i18n/config";
+import { getDictionary } from "@/lib/i18n/dictionaries";
+import { getServicesByLocale } from "@/lib/i18n/localized-services";
 
 export const dynamic = "force-dynamic";
 
 export function generateStaticParams() {
-  return SERVICES_DATA.map((service) => ({ slug: service.slug }));
+  return SUPPORTED_LOCALES.flatMap((locale) =>
+    SERVICES_DATA.map((service) => ({ locale, slug: service.slug }))
+  );
 }
 
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ locale: string; slug: string }>;
 }): Promise<Metadata> {
-  const { slug } = await params;
-  const service = SERVICES_DATA.find((s) => s.slug === slug);
+  const { locale, slug } = await params;
+  const activeLocale: Locale = isValidLocale(locale) ? locale : "en";
+  const service = getServicesByLocale(activeLocale).find(
+    (s) => s.slug === slug
+  );
   if (!service) return {};
   return buildPageMetadata({
+    locale: activeLocale,
     title: service.metaTitle,
     description: service.metaDescription,
     path: `/services/${service.slug}`,
@@ -34,14 +48,18 @@ export async function generateMetadata({
 export default async function ServiceDetailPage({
   params,
 }: {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ locale: string; slug: string }>;
 }) {
-  const { slug } = await params;
-  const service = SERVICES_DATA.find((s) => s.slug === slug);
-  if (!service) notFound();
+  const { locale, slug } = await params;
+  if (!isValidLocale(locale)) notFound();
+
+  const dict = getDictionary(locale);
+  const t = dict.servicesPage;
+  const service = getServicesByLocale(locale).find((s) => s.slug === slug);
+  const canonicalService = SERVICES_DATA.find((s) => s.slug === slug);
+  if (!service || !canonicalService) notFound();
 
   const comparison = await getPublishedComparisonBySlug(slug);
-
   const siteUrl = getSiteUrl();
 
   const serviceJsonLd = {
@@ -49,13 +67,14 @@ export default async function ServiceDetailPage({
     "@type": "Service",
     name: service.title,
     description: service.metaDescription,
+    inLanguage: locale,
     provider: {
       "@type": "AutomotiveBusiness",
-      name: "EUROSWIFT – Auto Services Mobile",
-      url: siteUrl,
+      name: dict.brand.name,
+      url: `${siteUrl}/${locale}`,
     },
     areaServed: ["Dubai", "Sharjah"],
-    url: `${siteUrl}/services/${service.slug}`,
+    url: `${siteUrl}/${locale}/services/${service.slug}`,
   };
 
   const faqJsonLd = {
@@ -76,17 +95,21 @@ export default async function ServiceDetailPage({
       <JsonLd data={serviceJsonLd} />
       <JsonLd data={faqJsonLd} />
       <JsonLd
-        data={buildBreadcrumbSchema([
-          { name: "Home", path: "/" },
-          { name: "Services", path: "/services" },
-          { name: service.title, path: `/services/${service.slug}` },
-        ])}
+        data={buildBreadcrumbSchema(
+          [
+            { name: dict.nav.home, path: "/" },
+            { name: dict.nav.services, path: "/services" },
+            { name: service.title, path: `/services/${service.slug}` },
+          ],
+          locale
+        )}
       />
 
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <Breadcrumbs
+          locale={locale}
           items={[
-            { label: "Services", href: "/services" },
+            { label: dict.nav.services, href: localizePath(locale, "/services") },
             { label: service.title },
           ]}
         />
@@ -94,10 +117,10 @@ export default async function ServiceDetailPage({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-12">
           <div className="lg:col-span-7">
             <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#0072C6]">
-              Mobile Service
+              {dict.nav.services}
             </span>
             <h1 className="mt-2 text-3xl sm:text-4xl font-extrabold text-[#0B2046]">
-              {service.title} in Dubai &amp; Sharjah
+              {service.title} {t.inDubaiSharjah}
             </h1>
             <div className="mt-3 h-1 w-16 bg-[#FF8000]" />
             <p className="mt-4 text-base text-[#1D3D73]/90 leading-relaxed">
@@ -105,11 +128,11 @@ export default async function ServiceDetailPage({
             </p>
             <div className="mt-6">
               <Link
-                href={`/request-assistance?service=${encodeURIComponent(service.title)}`}
+                href={`${localizePath(locale, "/request-assistance")}?service=${encodeURIComponent(canonicalService.title)}`}
                 className="btn-primary px-6 py-3"
               >
-                Book {service.title}
-                <ArrowRight className="h-4 w-4" />
+                {t.bookPrefix} {service.title}
+                <ArrowRight className="h-4 w-4 rtl:rotate-180" />
               </Link>
             </div>
           </div>
@@ -129,7 +152,7 @@ export default async function ServiceDetailPage({
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
           <section className="card-brand p-6 bg-[#F4F6F9]">
             <h2 className="text-xl font-bold text-[#0B2046] mb-4">
-              How the Service Works
+              {t.howWorksTitle}
             </h2>
             <ol className="space-y-3">
               {service.howItWorks.map((step, index) => (
@@ -148,7 +171,7 @@ export default async function ServiceDetailPage({
 
           <section className="card-brand p-6">
             <h2 className="text-xl font-bold text-[#0B2046] mb-4">
-              Key Benefits
+              {t.benefitsTitle}
             </h2>
             <ul className="space-y-3">
               {service.benefits.map((benefit, index) => (
@@ -168,50 +191,55 @@ export default async function ServiceDetailPage({
           </section>
         </div>
 
-        {comparison && comparison.before_image_url && comparison.after_image_url && (
-          <section className="mb-12">
-            <div className="mb-5">
-              <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#0072C6]">
-                Service Results
-              </span>
-              <h2 className="mt-1.5 text-2xl font-bold text-[#0B2046]">
-                Before &amp; After
-              </h2>
-              <div className="mt-2 h-1 w-14 bg-[#FF8000]" />
-              {comparison.comparison_title && (
-                <h3 className="mt-4 text-base font-bold text-[#0B2046]">
-                  {comparison.comparison_title}
-                </h3>
-              )}
-              {comparison.description && (
-                <p className="mt-1.5 text-sm text-[#1D3D73]/85 leading-relaxed">
-                  {comparison.description}
-                </p>
-              )}
-            </div>
-            <BeforeAfterSlider
-              beforeUrl={comparison.before_image_url}
-              afterUrl={comparison.after_image_url}
-              beforeAlt={
-                comparison.alt_text
-                  ? `${comparison.alt_text} (Before)`
-                  : `${service.title} before service`
-              }
-              afterAlt={
-                comparison.alt_text
-                  ? `${comparison.alt_text} (After)`
-                  : `${service.title} after service`
-              }
-              beforePosition={comparison.before_focal_position}
-              afterPosition={comparison.after_focal_position}
-              label={`${service.title} Before and After comparison`}
-            />
-          </section>
-        )}
+        {comparison &&
+          comparison.before_image_url &&
+          comparison.after_image_url && (
+            <section className="mb-12">
+              <div className="mb-5">
+                <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#0072C6]">
+                  {t.beforeAfterLabel}
+                </span>
+                <h2 className="mt-1.5 text-2xl font-bold text-[#0B2046]">
+                  {t.beforeAfterHeading}
+                </h2>
+                <div className="mt-2 h-1 w-14 bg-[#FF8000]" />
+                {comparison.comparison_title && (
+                  <h3 className="mt-4 text-base font-bold text-[#0B2046]">
+                    {comparison.comparison_title}
+                  </h3>
+                )}
+                {comparison.description && (
+                  <p className="mt-1.5 text-sm text-[#1D3D73]/85 leading-relaxed">
+                    {comparison.description}
+                  </p>
+                )}
+              </div>
+              <BeforeAfterSlider
+                beforeUrl={comparison.before_image_url}
+                afterUrl={comparison.after_image_url}
+                beforeLabel={dict.slider.before}
+                afterLabel={dict.slider.after}
+                errorText={dict.slider.error}
+                beforeAlt={
+                  comparison.alt_text
+                    ? `${comparison.alt_text} (${dict.slider.before})`
+                    : `${service.title}`
+                }
+                afterAlt={
+                  comparison.alt_text
+                    ? `${comparison.alt_text} (${dict.slider.after})`
+                    : `${service.title}`
+                }
+                beforePosition={comparison.before_focal_position}
+                afterPosition={comparison.after_focal_position}
+                label={`${service.title} ${t.beforeAfterHeading}`}
+              />
+            </section>
+          )}
 
         <section className="mb-12">
           <h2 className="text-2xl font-bold text-[#0B2046] mb-5">
-            Frequently Asked Questions
+            {t.faqTitle}
           </h2>
           <div className="space-y-4">
             {service.faqs.map((faq, index) => (

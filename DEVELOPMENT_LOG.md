@@ -25,3 +25,12 @@
 2. Enhanced `/admin/services` (`ServicesClient.tsx`) with an Admin "Create Service Order" modal and a "Public Enquiries" tab to view/update Contact and Battery Enquiry submissions.
 3. Added `tests/unit.test.ts` (5 unit tests covering `zod` public/admin validators and rate limiting) and wired `npm test` in `package.json`.
 4. Enabled `allowImportingTsExtensions` in `tsconfig.json` and re-ran `npm test`, `npm run lint`, `npm run typecheck`, and `npm run build`.
+
+## 2026-12-03 – Session 4: Official Logo, Connect Now Widget & Full EN/AR RTL Multilingual Support
+
+### Actions Performed
+1. **Official Logo & Floating Widget**: Integrated `public/images/euroswift-logo.jpg` via `EuroSwiftLogo.tsx` and added `ConnectNowWidget.tsx` (bottom-left floating WhatsApp `+971 55 896 6404`, Facebook, Instagram menu with click-outside close).
+2. **Centralized i18n & Arabic RTL**: Created `src/lib/i18n/config.ts`, `src/lib/i18n/dictionaries.ts`, and `src/lib/i18n/localized-services.ts` with full English and UAE-appropriate Arabic translations for all public pages, services, forms, errors, and widgets.
+3. **Localized Routes & RTL Layout**: Migrated public routes to `src/app/[locale]/` (`/en/*` and `/ar/*`), updated `src/middleware.ts` (redirecting `/` and unprefixed public routes to `/en`, forwarding `x-locale`), updated `src/app/layout.tsx` (`IBM_Plex_Sans_Arabic`, `<html lang={locale} dir={dir}>`), and added the `[ EN | عربي ]` toggle in `PublicHeader.tsx` preserving current page & query params.
+4. **Multilingual SEO**: Updated `src/lib/seo/metadata.ts` (`canonical`, `hreflang="en"`, `hreflang="ar"`, `hreflang="x-default"`), `src/lib/seo/structured-data.tsx`, and `src/app/sitemap.ts`.
+5. **Verification**: Added i18n unit tests in `tests/unit.test.ts` and ran `npm test`, `npm run lint`, `npm run typecheck`, and `npm run build`.

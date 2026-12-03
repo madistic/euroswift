@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Inter, Montserrat } from "next/font/google";
+import { headers } from "next/headers";
+import { Inter, Montserrat, IBM_Plex_Sans_Arabic } from "next/font/google";
 import "./globals.css";
 import { getSiteUrl } from "@/lib/seo/metadata";
 
@@ -17,6 +18,13 @@ const montserrat = Montserrat({
   variable: "--font-montserrat",
 });
 
+const ibmPlexArabic = IBM_Plex_Sans_Arabic({
+  subsets: ["arabic"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  variable: "--font-arabic",
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: {
@@ -27,14 +35,26 @@ export const metadata: Metadata = {
     "Fast Response. Reliable Service. Wherever You Need Us. Mobile roadside assistance and car battery replacement across Dubai and Sharjah.",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const headerList = await headers();
+  const locale = headerList.get("x-locale") === "ar" ? "ar" : "en";
+  const dir = locale === "ar" ? "rtl" : "ltr";
+
   return (
-    <html lang="en" className={`${inter.variable} ${montserrat.variable}`}>
-      <body className="min-h-screen bg-[#FFFFFF] text-[#0B2046] antialiased">
+    <html
+      lang={locale}
+      dir={dir}
+      className={`${inter.variable} ${montserrat.variable} ${ibmPlexArabic.variable}`}
+    >
+      <body
+        className={`min-h-screen bg-[#FFFFFF] text-[#0B2046] antialiased ${
+          locale === "ar" ? "font-[family-name:var(--font-arabic)]" : ""
+        }`}
+      >
         {children}
       </body>
     </html>

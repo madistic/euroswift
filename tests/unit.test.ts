@@ -11,6 +11,9 @@ import {
 } from "../src/lib/validators/admin.ts";
 import { checkRateLimit } from "../src/lib/rate-limit.ts";
 import { normalizeImageUrl } from "../src/lib/image-url.ts";
+import { isValidLocale, localizePath } from "../src/lib/i18n/config.ts";
+import { getDictionary } from "../src/lib/i18n/dictionaries.ts";
+import { getServicesByLocale } from "../src/lib/i18n/localized-services.ts";
 
 test("assistanceRequestSchema validates valid Dubai battery request", () => {
   const res = assistanceRequestSchema.safeParse({
@@ -118,4 +121,21 @@ test("normalizeImageUrl handles direct HTTPS URLs and Google Drive sharing links
 
   const invalid = normalizeImageUrl("javascript:alert(1)");
   assert.equal(invalid.valid, false);
+});
+
+test("i18n helpers, dictionaries, and localized services support EN and AR", () => {
+  assert.equal(isValidLocale("en"), true);
+  assert.equal(isValidLocale("ar"), true);
+  assert.equal(isValidLocale("fr"), false);
+
+  assert.equal(localizePath("en", "/"), "/en");
+  assert.equal(localizePath("ar", "/services"), "/ar/services");
+
+  const enDict = getDictionary("en");
+  const arDict = getDictionary("ar");
+  assert.equal(enDict.nav.bookService, "Book a Service");
+  assert.equal(arDict.nav.bookService, "احجز خدمة");
+
+  assert.equal(getServicesByLocale("en").length, 5);
+  assert.equal(getServicesByLocale("ar").length, 5);
 });

@@ -11,6 +11,9 @@ export interface BeforeAfterSliderProps {
   afterAlt?: string;
   beforePosition?: string;
   afterPosition?: string;
+  beforeLabel?: string;
+  afterLabel?: string;
+  errorText?: string;
   label?: string;
   hideOnError?: boolean;
 }
@@ -22,6 +25,9 @@ export function BeforeAfterSlider({
   afterAlt = "Vehicle condition after EuroSwift service",
   beforePosition = "center center",
   afterPosition = "center center",
+  beforeLabel = "Before",
+  afterLabel = "After",
+  errorText = "Unable to load one or both comparison images. Verify that both URLs are valid and publicly accessible.",
   label = "Before and After image comparison slider",
   hideOnError = true,
 }: BeforeAfterSliderProps) {
@@ -118,8 +124,7 @@ export function BeforeAfterSlider({
     if (hideOnError) return null;
     return (
       <div className="aspect-[16/10] w-full rounded-md border border-[#D0D7DE] bg-[#F4F6F9] flex items-center justify-center p-6 text-center text-xs text-[#8A95A5]">
-        Unable to load one or both comparison images. Verify that both URLs are
-        valid and publicly accessible.
+        {errorText}
       </div>
     );
   }
@@ -129,6 +134,7 @@ export function BeforeAfterSlider({
   return (
     <div
       ref={containerRef}
+      dir="ltr"
       role="slider"
       tabIndex={0}
       aria-label={label}
@@ -184,10 +190,10 @@ export function BeforeAfterSlider({
 
       {/* Corner Labels */}
       <span className="pointer-events-none absolute top-3 left-3 z-20 rounded-sm bg-[#0B2046]/90 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-white shadow-xs">
-        Before
+        {beforeLabel}
       </span>
       <span className="pointer-events-none absolute top-3 right-3 z-20 rounded-sm bg-[#FF8000] px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-white shadow-xs">
-        After
+        {afterLabel}
       </span>
 
       {/* Vertical Divider Line & Center Handle */}
