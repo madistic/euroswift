@@ -1,6 +1,7 @@
 import { getPublicBusinessSettings } from "@/lib/public-settings";
 import { PublicHeader } from "@/components/public/PublicHeader";
 import { PublicFooter } from "@/components/public/PublicFooter";
+import { ConnectNowWidget } from "@/components/public/ConnectNowWidget";
 import {
   JsonLd,
   buildLocalBusinessSchema,
@@ -21,6 +22,7 @@ export default async function PublicLayout({
       <PublicHeader settings={settings} />
       <main className="flex-1">{children}</main>
       <PublicFooter settings={settings} />
+      <ConnectNowWidget whatsappNumber={settings.whatsapp_number} />
     </div>
   );
 }
