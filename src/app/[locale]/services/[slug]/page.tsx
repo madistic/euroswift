@@ -254,6 +254,27 @@ export default async function ServiceDetailPage({
             ))}
           </div>
         </section>
+
+        <section className="rounded-md bg-[#0B2046] text-white p-7 sm:p-8 border-s-4 border-[#FF8000] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+          <div>
+            <h2 className="text-xl font-bold">
+              {dict.home.ctaHeading1}{" "}
+              <span className="italic text-[#FFAA00]">
+                {dict.home.ctaHeading2}
+              </span>
+            </h2>
+            <p className="text-sm text-[#D0D7DE] mt-1">
+              {service.coverageNote}
+            </p>
+          </div>
+          <Link
+            href={`${localizePath(locale, "/request-assistance")}?service=${encodeURIComponent(canonicalService.title)}`}
+            className="btn-primary shrink-0 px-6 py-3"
+          >
+            {t.bookPrefix} {service.title}
+            <ArrowRight className="h-4 w-4 rtl:rotate-180" />
+          </Link>
+        </section>
       </div>
     </div>
   );

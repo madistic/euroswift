@@ -14,6 +14,7 @@ import {
   ShoppingCart,
   BarChart3,
   UserCog,
+  HardHat,
   Settings,
   LogOut,
   Menu,
@@ -89,6 +90,12 @@ const ADMIN_NAV: NavItem[] = [
     href: "/admin/users",
     label: "User Management",
     icon: UserCog,
+    roles: ["admin"],
+  },
+  {
+    href: "/admin/technicians",
+    label: "Technicians",
+    icon: HardHat,
     roles: ["admin"],
   },
   {

@@ -182,7 +182,24 @@ export function ServiceComparisonsManager({
               </h2>
               <p className="text-xs text-slate-500">
                 Supports direct HTTPS image URLs and public Google Drive share
-                links.
+                links.{" "}
+                <a
+                  href={`/en/services/${form.service_slug}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#0072C6] hover:underline font-medium"
+                >
+                  Preview EN
+                </a>
+                {" · "}
+                <a
+                  href={`/ar/services/${form.service_slug}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#0072C6] hover:underline font-medium"
+                >
+                  Preview AR
+                </a>
               </p>
             </div>
 
@@ -204,12 +221,12 @@ export function ServiceComparisonsManager({
               {form.is_published ? (
                 <>
                   <Eye className="h-3.5 w-3.5" />
-                  Published
+                  Section Enabled (Published)
                 </>
               ) : (
                 <>
                   <EyeOff className="h-3.5 w-3.5" />
-                  Unpublished
+                  Section Disabled (Hidden)
                 </>
               )}
             </button>
